@@ -42,8 +42,11 @@ public class MentorService {
     public Tarefa cadastrarTarefa(long materiaId, String titulo, LocalDate prazo) {
         buscarMateria(materiaId);
         validarTexto(titulo, "O título da tarefa é obrigatório.");
-        if (prazo == null) {
+        if (prazo == null){
             throw new IllegalArgumentException("O prazo da tarefa é obrigatório.");
+        }
+        if (prazo.isBefore(LocalDate.now())){
+            throw new IllegalArgumentException("O prazo da tarefa não pode estar no passado.");
         }
 
         Tarefa tarefa = new Tarefa(proximaTarefaId++, materiaId, titulo.trim(), prazo);
@@ -84,6 +87,14 @@ public class MentorService {
         return tarefas.stream()
                 .filter(tarefa -> !tarefa.isConcluida())
                 .sorted(Comparator.comparing(Tarefa::getPrazo))
+                .toList();
+    }
+
+     public List<Tarefa> buscarTarefasPorTitulo(String termo) {
+        validarTexto(termo, "Digite um termo para buscar.");
+        String busca = termo.trim() .toLowerCase();
+        return tarefas.stream()
+                .filter(tarefa -> tarefa.getTitulo().toLowerCase().contains(busca))
                 .toList();
     }
 

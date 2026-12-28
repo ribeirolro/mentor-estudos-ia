@@ -35,6 +35,7 @@ public class MenuConsole {
                     case "8" -> cadastrarMaterial();
                     case "9" -> imprimirLista(service.listarMateriais());
                     case "10" -> imprimirLista(service.listarTarefasPendentes());
+                    case "11" -> buscarTarefa();
                     case "0" -> executando = false;
                     default -> System.out.println("Opção inválida. Tente novamente.");
                 }
@@ -45,6 +46,7 @@ public class MenuConsole {
 
         System.out.println("Até a próxima. Bons estudos!");
     }
+
 
     private void mostrarOpcoes() {
         System.out.println();
@@ -59,6 +61,7 @@ public class MenuConsole {
         System.out.println("8 - Cadastrar material de estudo");
         System.out.println("9 - Listar materiais");
         System.out.println("10 - Tarefas Pendentes");
+        System.out.println("11 - Buscar tarefa pelo titulo");
         System.out.println("0 - Sair");
         System.out.print("Escolha uma opção: ");
     }
@@ -101,6 +104,12 @@ public class MenuConsole {
 
         service.concluirTarefa(tarefaId);
         System.out.println("Tarefa concluída.");
+    }
+
+    private void buscarTarefa() {
+        System.out.print("Digite parte do título: ");
+        String termo = scanner.nextLine();
+        imprimirLista(service.buscarTarefasPorTitulo(termo));
     }
 
     private void cadastrarMaterial() {
