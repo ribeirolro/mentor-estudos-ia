@@ -1,0 +1,6 @@
+out/
+bin/
+*.class
+ .vscode/
+desktop.ini
+ .DS_Store
