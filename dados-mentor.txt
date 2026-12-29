@@ -1,7 +1,0 @@
-CURSO;1;Desenvolvedor Full Stack Java;EBAC
-CURSO;2;Inteligência Artificial;Curso paralelo
-CURSO;3;Análise e Desenvolvimento de Sistemas;Tecnólogo
-CURSO;4;java;ebac
-MATERIA;1;4;softpage
-TAREFA;1;1;trabalho;2027-05-01;true
-MATERIAL;1;1;curso;pagina leve
