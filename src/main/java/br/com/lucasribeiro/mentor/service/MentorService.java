@@ -126,6 +126,21 @@ private void salvar() {
         return List.copyOf(materiais);
     }
 
+    public String gerarResumo(long materialId) {
+    MaterialEstudo material = materiais.stream()
+            .filter(m -> m.getId() == materialId)
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException(
+                    "Material não encontrado: " + materialId));
+    try {
+        return new ResumoGeminiService().gerarResumo(material);
+    } catch (IllegalStateException erro) {
+        System.out.println("Gemini indisponível (" + erro.getMessage()
+                + "). Usando resumo local.");
+        return new ResumoLocalService().gerarResumo(material);
+    }
+}
+
     private Curso buscarCurso(long cursoId) {
         return cursos.stream()
                 .filter(curso -> curso.getId() == cursoId)

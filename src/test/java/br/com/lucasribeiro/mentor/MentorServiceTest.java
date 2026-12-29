@@ -22,6 +22,7 @@ public class MentorServiceTest {
         verificar(service.listarMaterias().size() == 1, "Deveria ter 1 matéria");
         verificar(service.listarTarefasPendentes().size() == 1, "Deveria ter 1 tarefa pendente");
         verificar(service.listarMateriais().size() == 1, "Deveria ter 1 material");
+        
 
         service.concluirTarefa(tarefa.getId());
         verificar(service.listarTarefasPendentes().isEmpty(), "Não deveria ter tarefa pendente");

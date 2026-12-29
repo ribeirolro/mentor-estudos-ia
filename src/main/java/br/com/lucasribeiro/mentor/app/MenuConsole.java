@@ -35,7 +35,8 @@ public class MenuConsole {
                     case "8" -> cadastrarMaterial();
                     case "9" -> imprimirLista(service.listarMateriais());
                     case "10" -> imprimirLista(service.listarTarefasPendentes());
-                    case "11" -> buscarTarefa();
+                    case "11" -> buscarTarefa();    
+                    case "12" -> gerarResumo();                
                     case "0" -> executando = false;
                     default -> System.out.println("Opção inválida. Tente novamente.");
                 }
@@ -62,6 +63,7 @@ public class MenuConsole {
         System.out.println("9 - Listar materiais");
         System.out.println("10 - Tarefas Pendentes");
         System.out.println("11 - Buscar tarefa pelo titulo");
+        System.out.println("12 - Gerar resumo de material com IA");
         System.out.println("0 - Sair");
         System.out.print("Escolha uma opção: ");
     }
@@ -124,6 +126,13 @@ public class MenuConsole {
         System.out.println("Material cadastrado: " + service.cadastrarMaterial(materiaId, titulo, texto));
     }
 
+    private void gerarResumo() {
+    imprimirLista(service.listarMateriais());
+    System.out.print("ID do material: ");
+    long materialId = lerLong();
+    System.out.println(service.gerarResumo(materialId));
+}
+    
     private long lerLong() {
         try {
             return Long.parseLong(scanner.nextLine().trim());
