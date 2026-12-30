@@ -36,7 +36,8 @@ public class MenuConsole {
                     case "9" -> imprimirLista(service.listarMateriais());
                     case "10" -> imprimirLista(service.listarTarefasPendentes());
                     case "11" -> buscarTarefa();    
-                    case "12" -> gerarResumo();                
+                    case "12" -> gerarResumo();    
+                    case "13" -> gerarFlashcards();            
                     case "0" -> executando = false;
                     default -> System.out.println("Opção inválida. Tente novamente.");
                 }
@@ -64,6 +65,7 @@ public class MenuConsole {
         System.out.println("10 - Tarefas Pendentes");
         System.out.println("11 - Buscar tarefa pelo titulo");
         System.out.println("12 - Gerar resumo de material com IA");
+        System.out.println("13 - Gerar flashcards de material com IA");
         System.out.println("0 - Sair");
         System.out.print("Escolha uma opção: ");
     }
@@ -131,6 +133,13 @@ public class MenuConsole {
     System.out.print("ID do material: ");
     long materialId = lerLong();
     System.out.println(service.gerarResumo(materialId));
+}
+
+private void gerarFlashcards() {
+    imprimirLista(service.listarMateriais());
+    System.out.print("ID do material: ");
+    long materialId = lerLong();
+    System.out.println(service.gerarFlashcards(materialId));
 }
     
     private long lerLong() {

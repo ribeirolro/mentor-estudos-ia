@@ -141,6 +141,21 @@ private void salvar() {
     }
 }
 
+public String gerarFlashcards(long materialId) {
+    MaterialEstudo material = materiais.stream()
+            .filter(m -> m.getId() == materialId)
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException(
+                    "Material não encontrado: " + materialId));
+    try {
+        return new FlashcardsGeminiService().gerarFlashcards(material);
+    } catch (IllegalStateException erro) {
+        System.out.println("Gemini indisponível (" + erro.getMessage()
+                + "). Usando flashcards locais.");
+        return new FlashcardsLocalService().gerarFlashcards(material);
+    }
+}
+
     private Curso buscarCurso(long cursoId) {
         return cursos.stream()
                 .filter(curso -> curso.getId() == cursoId)
